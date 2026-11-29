@@ -25,7 +25,7 @@ The app also accepts a typed complaint so the database and classification flow c
 
 ## How it works
 1. Streamlit receives an audio file or typed complaint.
-2. `services/transcription.py` sends audio to OpenAI Whisper.
+2. `services/transcription.py` runs the open-source Whisper model locally to transcribe audio.
 3. `services/classification.py` asks an OpenAI model to call the `save_mess_complaint` tool with structured fields.
 4. `database.py` stores the validated result in SQLite.
 5. `services/speech.py` creates an MP3 confirmation using gTTS.
@@ -41,3 +41,9 @@ Use `scripts/evaluate_clips.py` with a CSV containing `audio_path,expected_categ
 - The model's category is checked against an allow-list before saving.
 - If the API is unavailable, the app shows an actionable error instead of inserting a guessed category.
 - This is a student prototype, not an emergency or safety-reporting channel.
+
+
+## Project checklist
+
+- Configuration is read from environment variables.
+- Local data and secrets are excluded from version control.
